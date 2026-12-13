@@ -809,3 +809,32 @@ body.assessment-active .form-error {
   .personal-habits-card, .suggestions-panel { padding: 18px 16px; }
   .result-screen { padding-top: 16px; }
 }
+
+
+.score-interpretation-card {
+    margin-top: 15px;
+    padding: 22px 25px;
+}
+
+.score-interpretation-card h2 {
+    margin: 7px 0 8px;
+    color: var(--ink);
+    font: 600 20px "Space Grotesk", sans-serif;
+}
+
+.score-interpretation-card p {
+    margin: 7px 0 0;
+    color: #777b94;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.score-interpretation-card .score-band-ranges {
+    color: #555976;
+    font-weight: 600;
+}
+
+.score-interpretation-card .score-band-note {
+    color: #9295a8;
+    font-size: 11px;
+}
