@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10132d">
+  <meta name="description" content="An educational student wellbeing demo that estimates a score from digital habits and lifestyle inputs.">
+  <title>MindScope — Student Wellbeing Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" id="brandHome" aria-label="MindScope home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" role="img">
+            <path d="M18 4.5 29.5 11v14L18 31.5 6.5 25V11L18 4.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12 20.5c0-3.7 2.7-6.5 6-6.5s6 2.8 6 6.5M18 8.5v5.2m-8 7h4m8 0h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <circle cx="18" cy="20.5" r="2.3" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">mind<span>scope</span></span>
+          <span class="brand-caption">STUDENT WELLBEING LAB</span>
+        </span>
+      </a>
+
+      <nav class="top-nav" aria-label="Main navigation">
+        <a class="nav-link" href="#how-it-works">How it works</a>
+        <button class="button button-nav" id="navStart" type="button">
+          Begin check-in <span aria-hidden="true">↗</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HOME / INTRODUCTION SCREEN -->
+      <section class="screen home-screen" id="homeScreen" aria-labelledby="heroTitle">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <div class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> A STUDENT WELLBEING PROJECT</div>
+            <h1 id="heroTitle">Understand your <em>digital rhythm.</em></h1>
+            <p class="hero-description">
+              Your day is made of little patterns — screen time, study, movement and sleep.
+              Answer a few thoughtful questions to receive a personal snapshot and practical
+              ideas you can try at your own pace.
+            </p>
+            <div class="hero-actions">
+              <button class="button button-primary" id="startAssessment" type="button">
+                Start my check-in <span aria-hidden="true">→</span>
+              </button>
+              <a class="button button-quiet" href="#how-it-works">Explore the process <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-footnote">
+              <span class="tiny-check" aria-hidden="true">✓</span>
+              12 quick questions <span class="footnote-separator">•</span> One at a time <span class="footnote-separator">•</span> No account needed
+            </div>
+          </div>
+
+          <div class="hero-art" aria-label="Decorative digital wellbeing illustration">
+            <div class="art-grid" aria-hidden="true"></div>
+            <div class="art-orbit orbit-a" aria-hidden="true"></div>
+            <div class="art-orbit orbit-b" aria-hidden="true"></div>
+            <div class="art-glow" aria-hidden="true"></div>
+            <div class="brain-card">
+              <div class="brain-card-top"><span>YOUR DAILY PATTERNS</span><span class="live-dot">● LIVE</span></div>
+              <svg class="brain-visual" viewBox="0 0 300 230" role="img" aria-label="Abstract brain and connected activity lines">
+                <defs>
+                  <linearGradient id="brainStroke" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#c4b8ff"/>
+                    <stop offset="1" stop-color="#69d6d0"/>
+                  </linearGradient>
+                  <filter id="softGlow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <path d="M150 38c-12-15-35-13-43 4-19-2-31 14-26 31-16 8-18 31-4 43-8 19 2 39 20 42 2 20 22 32 40 23 5 13 23 18 35 9 14 8 32 0 35-15 20-1 32-19 25-37 15-12 13-35-2-45 4-20-12-35-29-33-8-21-33-27-51-9Z" fill="rgba(147,130,255,.10)" stroke="url(#brainStroke)" stroke-width="2.3" filter="url(#softGlow)"/>
+                <path d="M150 39v151M106 44c8 8 12 19 9 30m-35 0c14 0 22 12 22 24m-21 26c13-3 24 3 28 16m14 18c-8-11-5-22 4-30m-1-78c-11 6-14 18-7 28m46-47c-7 12-6 23 3 31m33-10c-13 2-18 14-16 25m35 14c-14-3-25 5-27 18m22 31c-12-8-24-4-29 9m-24 14c7-10 5-23-5-29" fill="none" stroke="#a99bff" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>
+                <circle cx="150" cy="112" r="8" fill="#76dcd2" filter="url(#softGlow)"/>
+                <path d="M150 112 70 75m80 37 82-44M150 112 82 178m68-66 91 65" stroke="#71d7d3" stroke-width="1.2" stroke-dasharray="3 5" opacity=".7"/>
+                <circle cx="70" cy="75" r="4" fill="#c5b9ff"/><circle cx="232" cy="68" r="4" fill="#c5b9ff"/><circle cx="82" cy="178" r="4" fill="#69d6d0"/><circle cx="241" cy="177" r="4" fill="#69d6d0"/>
+              </svg>
+              <div class="brain-card-bottom">
+                <span><i class="legend-dot violet"></i> Digital habits</span>
+                <span><i class="legend-dot mint"></i> Daily rhythm</span>
+              </div>
+            </div>
+            <div class="floating-stat stat-top"><span class="stat-icon">✧</span><span><small>YOUR CHECK-IN</small><strong>12 questions</strong></span></div>
+            <div class="floating-stat stat-bottom"><span class="stat-icon mint-icon">◷</span><span><small>YOUR CHECK-IN</small><strong>About 2 min</strong></span></div>
+          </div>
+        </div>
+
+        <div class="quick-stats" aria-label="Check-in features">
+          <div class="quick-stat"><span class="quick-icon icon-violet">12</span><span><strong>One at a time</strong><small>Simple guided questions</small></span></div>
+          <div class="quick-stat"><span class="quick-icon icon-mint">⌁</span><span><strong>Your own rhythm</strong><small>Built around your answers</small></span></div>
+          <div class="quick-stat"><span class="quick-icon icon-peach">✦</span><span><strong>Personal ideas</strong><small>Small steps you can try</small></span></div>
+          <div class="quick-stat stat-note"><span class="note-spark">◇</span><span><strong>Private by design</strong><small>Answers are not saved by this demo</small></span></div>
+        </div>
+
+        <section class="how-section" id="how-it-works" aria-labelledby="howTitle">
+          <div class="section-heading">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> THE PROCESS</div>
+            <h2 id="howTitle">A clear picture, <em>one step at a time.</em></h2>
+            <p>No long forms or confusing charts. Just a simple check-in and a transparent model estimate.</p>
+          </div>
+          <div class="process-grid">
+            <article class="process-card">
+              <span class="process-number">01</span>
+              <div class="process-icon process-purple">✎</div>
+              <h3>Answer a question</h3>
+              <p>Share your study, sleep, activity and digital-use habits one question at a time.</p>
+            </article>
+            <article class="process-card">
+              <span class="process-number">02</span>
+              <div class="process-icon process-mint">⌘</div>
+              <h3>Model reads the pattern</h3>
+              <p>Your answers pass through input validation and the saved preprocessing pipeline.</p>
+            </article>
+            <article class="process-card">
+              <span class="process-number">03</span>
+              <div class="process-icon process-peach">◉</div>
+              <h3>Explore your snapshot</h3>
+              <p>See the estimated score alongside a simple view of the habits you entered.</p>
+            </article>
+          </div>
+          <p class="method-note"><strong>A gentle reminder:</strong> your score is an educational model estimate, not a diagnosis or a clinical measurement. Use the suggestions as optional ideas, not medical advice.</p>
+        </section>
+      </section>
+
+      <!-- ONE-QUESTION-AT-A-TIME ASSESSMENT SCREEN -->
+      <section class="screen assessment-screen" id="assessmentScreen" hidden aria-labelledby="assessmentTitle">
+        <div class="assessment-intro">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL CHECK-IN</div>
+          <h1 id="assessmentTitle">Let's get to know your <em>daily rhythm.</em></h1>
+          <p>Take it at your own pace. Your answers stay on this page until you request an estimate.</p>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-meta">
+            <span id="progressCategory">ABOUT YOU</span>
+            <span id="progressCounter">01 <i>/ 12</i></span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Assessment progress" aria-valuemin="0" aria-valuemax="12" aria-valuenow="1" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-foot"><span id="progressHint">A few basics to begin</span><span id="progressPercent">8% complete</span></div>
+        </div>
+
+        <form id="assessmentForm" novalidate>
+          <div class="question-card">
+            <!-- Q1 -->
+            <section class="question-step" data-step="0" data-category="ABOUT YOU" aria-labelledby="q1-title">
+              <div class="question-index">QUESTION 01 <span>·</span> ABOUT YOU</div>
+              <h2 id="q1-title">How old are you?</h2>
+              <p class="question-helper">Enter an age between 18 and 40. Estimates above age 24 may be less certain.</p>
+              <div class="range-answer">
+                <div class="range-value"><strong id="ageValue">21</strong><span>years old</span></div>
+                <input type="range" id="age" name="age" min="18" max="40" step="1" value="21" required data-output="#ageValue" data-suffix="">
+                <div class="range-limits"><span>18 years</span><span>40 years</span></div>
+              </div>
+            </section>
+
+            <!-- Q2 -->
+            <section class="question-step" data-step="1" data-category="ABOUT YOU" aria-labelledby="q2-title" hidden>
+              <div class="question-index">QUESTION 02 <span>·</span> ABOUT YOU</div>
+              <h2 id="q2-title">Which gender category describes you?</h2>
+              <p class="question-helper">Choose the option that best describes you.</p>
+              <fieldset class="choice-grid choice-grid-two">
+                <legend class="sr-only">Gender</legend>
+                <label class="choice-card"><input type="radio" name="gender" value="Male" required><span class="choice-symbol">◉</span><span class="choice-text"><strong>Male</strong><small>Select this option</small></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="gender" value="Female" required><span class="choice-symbol">◌</span><span class="choice-text"><strong>Female</strong><small>Select this option</small></span><span class="choice-check">✓</span></label>
+              </fieldset>
+            </section>
+
+            <!-- Q3 -->
+            <section class="question-step" data-step="2" data-category="ABOUT YOU" aria-labelledby="q3-title" hidden>
+              <div class="question-index">QUESTION 03 <span>·</span> ABOUT YOU</div>
+              <h2 id="q3-title">Which country do you live in?</h2>
+              <p class="question-helper">Choose the country you currently live in.</p>
+              <div class="select-wrap">
+                <label for="country">Your country</label>
+                <select id="country" name="country" required>
+                  <option value="India" selected>India</option>
+                  <option value="Australia">Australia</option>
+                  <option value="Canada">Canada</option>
+                  <option value="France">France</option>
+                  <option value="Germany">Germany</option>
+                  <option value="Mexico">Mexico</option>
+                  <option value="Other">Other</option>
+                  <option value="Turkey">Turkey</option>
+                  <option value="UK">United Kingdom</option>
+                  <option value="USA">United States</option>
+                  <option value="other">Other country / not listed</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">⌄</span>
+              </div>
+              <p class="field-note">If your country is not listed, choose Other country / not listed.</p>
+            </section>
+
+            <!-- Q4 -->
+            <section class="question-step" data-step="3" data-category="ABOUT YOU" aria-labelledby="q4-title" hidden>
+              <div class="question-index">QUESTION 04 <span>·</span> ABOUT YOU</div>
+              <h2 id="q4-title">What is your current academic level?</h2>
+              <p class="question-helper">Pick the option that best describes your current studies.</p>
+              <fieldset class="choice-grid choice-grid-three">
+                <legend class="sr-only">Academic level</legend>
+                <label class="choice-card"><input type="radio" name="academic_level" value="High School" required><span class="choice-symbol">⌂</span><span class="choice-text"><strong>High School</strong><small>School studies</small></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="academic_level" value="Undergraduate" required><span class="choice-symbol">⌑</span><span class="choice-text"><strong>Undergraduate</strong><small>Bachelor's degree</small></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="academic_level" value="Graduate" required><span class="choice-symbol">⌘</span><span class="choice-text"><strong>Graduate</strong><small>Postgraduate</small></span><span class="choice-check">✓</span></label>
+              </fieldset>
+            </section>
+
+            <!-- Q5 -->
+            <section class="question-step" data-step="4" data-category="DIGITAL HABITS" aria-labelledby="q5-title" hidden>
+              <div class="question-index">QUESTION 05 <span>·</span> DIGITAL HABITS</div>
+              <h2 id="q5-title">Which platform do you use most?</h2>
+              <p class="question-helper">Choose the platform you spend the most time on.</p>
+              <fieldset class="choice-grid choice-grid-three platform-grid">
+                <legend class="sr-only">Most used platform</legend>
+                <label class="choice-card"><input type="radio" name="most_used_platform" value="Instagram" required><span class="choice-symbol">◎</span><span class="choice-text"><strong>Instagram</strong></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="most_used_platform" value="TikTok" required><span class="choice-symbol">♫</span><span class="choice-text"><strong>TikTok</strong></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="most_used_platform" value="YouTube" required><span class="choice-symbol">▶</span><span class="choice-text"><strong>YouTube</strong></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="most_used_platform" value="Facebook" required><span class="choice-symbol">f</span><span class="choice-text"><strong>Facebook</strong></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="most_used_platform" value="LinkedIn" required><span class="choice-symbol">in</span><span class="choice-text"><strong>LinkedIn</strong></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="most_used_platform" value="Snapchat" required><span class="choice-symbol">◇</span><span class="choice-text"><strong>Snapchat</strong></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="most_used_platform" value="Twitter" required><span class="choice-symbol">𝕏</span><span class="choice-text"><strong>Twitter / X</strong></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="most_used_platform" value="WhatsApp" required><span class="choice-symbol">◔</span><span class="choice-text"><strong>WhatsApp</strong></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="most_used_platform" value="LINE" required><span class="choice-symbol">▣</span><span class="choice-text"><strong>LINE</strong></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="most_used_platform" value="KakaoTalk" required><span class="choice-symbol">▤</span><span class="choice-text"><strong>KakaoTalk</strong></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="most_used_platform" value="VKontakte" required><span class="choice-symbol">v</span><span class="choice-text"><strong>VKontakte</strong></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="most_used_platform" value="WeChat" required><span class="choice-symbol">◉</span><span class="choice-text"><strong>WeChat</strong></span><span class="choice-check">✓</span></label>
+              </fieldset>
+            </section>
+
+            <!-- Q6 -->
+            <section class="question-step" data-step="5" data-category="DIGITAL HABITS" aria-labelledby="q6-title" hidden>
+              <div class="question-index">QUESTION 06 <span>·</span> DIGITAL HABITS</div>
+              <h2 id="q6-title">What is your main reason for using it?</h2>
+              <p class="question-helper">Choose the purpose that best matches your usual activity.</p>
+              <fieldset class="choice-grid choice-grid-two">
+                <legend class="sr-only">Purpose of use</legend>
+                <label class="choice-card"><input type="radio" name="purpose_of_use" value="Education" required><span class="choice-symbol">✧</span><span class="choice-text"><strong>Education</strong><small>Learning and study</small></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="purpose_of_use" value="Entertainment" required><span class="choice-symbol">♫</span><span class="choice-text"><strong>Entertainment</strong><small>Videos, music and fun</small></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="purpose_of_use" value="Networking" required><span class="choice-symbol">⌘</span><span class="choice-text"><strong>Networking</strong><small>Connecting with people</small></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="purpose_of_use" value="News" required><span class="choice-symbol">▤</span><span class="choice-text"><strong>News</strong><small>Updates and current events</small></span><span class="choice-check">✓</span></label>
+              </fieldset>
+            </section>
+
+            <!-- Q7 -->
+            <section class="question-step" data-step="6" data-category="DIGITAL HABITS" aria-labelledby="q7-title" hidden>
+              <div class="question-index">QUESTION 07 <span>·</span> DIGITAL HABITS</div>
+              <h2 id="q7-title">How many hours a day do you use social media?</h2>
+              <p class="question-helper">Estimate your average daily time across social platforms.</p>
+              <div class="range-answer">
+                <div class="range-value"><strong id="usageValue">4.0</strong><span>hours per day</span></div>
+                <input type="range" id="avgDailyUsage" name="avg_daily_usage_hours" min="0" max="12" step="0.5" value="4" required data-output="#usageValue" data-decimals="1">
+                <div class="range-limits"><span>0 hours</span><span>12+ hours</span></div>
+              </div>
+            </section>
+
+            <!-- Q8 -->
+            <section class="question-step" data-step="7" data-category="DIGITAL HABITS" aria-labelledby="q8-title" hidden>
+              <div class="question-index">QUESTION 08 <span>·</span> DIGITAL HABITS</div>
+              <h2 id="q8-title">How often do you unlock your phone?</h2>
+              <p class="question-helper">Enter your approximate number of phone unlocks in one day.</p>
+              <div class="number-answer">
+                <label for="dailyUnlocks">Phone unlocks per day</label>
+                <div class="number-input-wrap"><input type="number" id="dailyUnlocks" name="daily_unlocks" min="0" max="1000" step="1" value="150" required><span>times / day</span></div>
+                <p class="field-note">A rough estimate is fine.</p>
+              </div>
+            </section>
+
+            <!-- Q9 -->
+            <section class="question-step" data-step="8" data-category="DAILY ROUTINE" aria-labelledby="q9-title" hidden>
+              <div class="question-index">QUESTION 09 <span>·</span> DAILY ROUTINE</div>
+              <h2 id="q9-title">How much time do you study each day?</h2>
+              <p class="question-helper">Include focused study time outside regular class hours.</p>
+              <div class="range-answer">
+                <div class="range-value"><strong id="studyValue">3.0</strong><span>hours per day</span></div>
+                <input type="range" id="studyHours" name="study_hours" min="0" max="12" step="0.5" value="3" required data-output="#studyValue" data-decimals="1">
+                <div class="range-limits"><span>0 hours</span><span>12+ hours</span></div>
+              </div>
+            </section>
+
+            <!-- Q10 -->
+            <section class="question-step" data-step="9" data-category="DAILY ROUTINE" aria-labelledby="q10-title" hidden>
+              <div class="question-index">QUESTION 10 <span>·</span> DAILY ROUTINE</div>
+              <h2 id="q10-title">How much physical activity do you get?</h2>
+              <p class="question-helper">Count walking, sports, gym sessions or other movement.</p>
+              <div class="range-answer">
+                <div class="range-value"><strong id="activityValue">1.5</strong><span>hours per day</span></div>
+                <input type="range" id="activityHours" name="physical_activity_hours" min="0" max="8" step="0.5" value="1.5" required data-output="#activityValue" data-decimals="1">
+                <div class="range-limits"><span>0 hours</span><span>8+ hours</span></div>
+              </div>
+            </section>
+
+            <!-- Q11 -->
+            <section class="question-step" data-step="10" data-category="DAILY ROUTINE" aria-labelledby="q11-title" hidden>
+              <div class="question-index">QUESTION 11 <span>·</span> DAILY ROUTINE</div>
+              <h2 id="q11-title">How many hours do you sleep each night?</h2>
+              <p class="question-helper">Think about your typical sleep on a usual night.</p>
+              <div class="range-answer">
+                <div class="range-value"><strong id="sleepValue">6.5</strong><span>hours per night</span></div>
+                <input type="range" id="sleepHours" name="sleep_hours_per_night" min="0" max="12" step="0.5" value="6.5" required data-output="#sleepValue" data-decimals="1">
+                <div class="range-limits"><span>0 hours</span><span>12+ hours</span></div>
+              </div>
+            </section>
+
+            <!-- Q12 -->
+            <section class="question-step" data-step="11" data-category="DAILY ROUTINE" aria-labelledby="q12-title" hidden>
+              <div class="question-index">QUESTION 12 <span>·</span> DAILY ROUTINE</div>
+              <h2 id="q12-title">How would you describe your stress level?</h2>
+              <p class="question-helper">Choose the option that best reflects how you have generally felt recently.</p>
+              <fieldset class="choice-grid choice-grid-two stress-grid">
+                <legend class="sr-only">Stress level</legend>
+                <label class="choice-card"><input type="radio" name="stress_level" value="Low" required><span class="stress-dot stress-low"></span><span class="choice-text"><strong>Low</strong><small>Mostly relaxed</small></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="stress_level" value="Medium" required><span class="stress-dot stress-medium"></span><span class="choice-text"><strong>Medium</strong><small>Some pressure</small></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="stress_level" value="High" required><span class="stress-dot stress-high"></span><span class="choice-text"><strong>High</strong><small>Often under pressure</small></span><span class="choice-check">✓</span></label>
+                <label class="choice-card"><input type="radio" name="stress_level" value="Very High" required><span class="stress-dot stress-very-high"></span><span class="choice-text"><strong>Very high</strong><small>Feeling a lot of pressure</small></span><span class="choice-check">✓</span></label>
+              </fieldset>
+            </section>
+
+            <div class="form-error" id="formError" role="alert" hidden></div>
+            <div class="question-actions">
+              <button class="button button-back" type="button" id="backButton" disabled><span aria-hidden="true">←</span> Back</button>
+              <button class="button button-primary button-next" type="button" id="nextButton">Continue <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="question-bottom-note"><span class="lock-icon" aria-hidden="true">♢</span> Your answers are used only to generate this estimate in this demo.</div>
+          </div>
+        </form>
+      </section>
+
+      <!-- PERSONAL RESULTS DASHBOARD SCREEN -->
+      <section class="screen result-screen" id="resultScreen" hidden aria-labelledby="resultTitle">
+        <div class="result-heading">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL SNAPSHOT</div>
+          <h1 id="resultTitle">Your check-in is <em>complete.</em></h1>
+          <p>A simple look at the habits you shared and a few practical next steps.</p>
+        </div>
+
+        <div class="result-hero-grid">
+          <article class="score-card dashboard-card">
+            <div class="card-topline"><span class="card-eyebrow">YOUR MODEL-ESTIMATED SCORE</span><span class="mini-pill"><i></i> Estimate ready</span></div>
+            <div class="score-main">
+              <div class="score-ring" id="scoreRing" style="--score-angle: 0deg" role="img" aria-label="Predicted score out of ten">
+                <div class="score-ring-inner"><strong id="scoreValue">—</strong><span>OUT OF 10</span></div>
+              </div>
+              <div class="score-copy">
+                <h2>Your estimated score</h2>
+                <p>This is the score predicted from the answers you entered.</p>
+                <p class="age-caveat" id="ageCaveat" hidden></p>
+              </div>
+            </div>
+            <div class="score-footnote">This educational estimate is not a diagnosis or a clinical assessment.</div>
+          </article>
+
+          <article class="summary-card dashboard-card">
+            <div class="card-eyebrow">YOUR PROFILE</div>
+            <h2>Your check-in details</h2>
+            <div class="profile-summary" id="profileSummary"></div>
+          </article>
+        </div>
+
+        <section class="dashboard-card personal-habits-card">
+          <div class="dashboard-section-heading">
+            <div><div class="card-eyebrow">YOUR ANSWERS</div><h2>Your everyday habits</h2><p>These values come from the answers you just shared.</p></div>
+            <span class="section-symbol">⌁</span>
+          </div>
+          <div class="habit-grid" id="habitGrid" aria-live="polite"></div>
+        </section>
+
+        <section class="dashboard-card suggestions-panel">
+          <div class="dashboard-section-heading">
+            <div><div class="card-eyebrow">A PERSONAL ACTION PLAN</div><h2>Small changes you can try</h2><p>Start with one manageable step. You do not need to change everything at once.</p></div>
+            <span class="section-symbol suggestion-symbol">✦</span>
+          </div>
+          <div class="suggestion-grid" id="suggestionGrid" aria-live="polite"></div>
+          <p class="suggestion-disclaimer">These are simple habit suggestions based on your answers. They are not medical advice and do not guarantee a change in your predicted score.</p>
+        </section>
+
+        <section class="completion-card" aria-label="Check-in completed">
+          <div class="completion-mark" aria-hidden="true">✓</div>
+          <div>
+            <div class="card-eyebrow">CHECK-IN COMPLETED</div>
+            <h2>Congratulations — you made it to the end.</h2>
+            <p>Thank you for taking a moment to reflect on your everyday habits.</p>
+          </div>
+          <span class="completion-spark" aria-hidden="true">✦</span>
+        </section>
+
+        <div class="result-actions">
+          <button class="button button-secondary" id="editAnswersButton" type="button">← Review answers</button>
+          <button class="button button-outline" id="printButton" type="button">Print / save snapshot <span aria-hidden="true">↗</span></button>
+          <button class="button button-primary" id="retakeButton" type="button">Start a new check-in <span aria-hidden="true">↻</span></button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="#home" id="footerHome">mind<span>scope</span></a>
+      <p>Built as a student machine-learning project · Educational use only · Not a clinical tool</p>
+    </footer>
+  </div>
+
+  <script src="/static/script.js" defer></script>
+</body>
+</html>
