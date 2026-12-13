@@ -256,6 +256,7 @@ function renderResults(result, payload) {
 
   renderPersonalHabits(payload);
   renderPersonalSuggestions(payload);
+  renderScoreInterpretation(safeScore);
 }
 
 function renderPersonalHabits(payload) {
@@ -366,9 +367,33 @@ function renderPersonalSuggestions(payload) {
 }
 
 
+
+function renderScoreInterpretation(score) {
+    const title = byId("scoreBandTitle");
+    const message = byId("scoreBandMessage");
+    const formattedScore = score.toFixed(2);
+
+    if (score < 5.6) {
+        title.textContent = "Lower score range (below 5.6)";
+        message.textContent =
+            `Your predicted score of ${formattedScore}/10 falls in the lower third of scores in this dataset.`;
+
+    } else if (score < 6.9) {
+        title.textContent = "Middle score range (5.6 to below 6.9)";
+        message.textContent =
+            `Your predicted score of ${formattedScore}/10 falls in the middle third of scores in this dataset.`;
+
+    } else {
+        title.textContent = "Upper score range (6.9 and above)";
+        message.textContent =
+            `Your predicted score of ${formattedScore}/10 falls in the upper third of scores in this dataset.`;
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Result actions
 // ---------------------------------------------------------------------------
+
 
 byId("editAnswersButton").addEventListener("click", () => {
   showScreen("assessment");
