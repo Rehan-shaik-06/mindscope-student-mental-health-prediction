@@ -1,4 +1,6 @@
 # Student Wellbeing Lab — Mental Health Score Prediction
+### Website Link
+https://student-wellbeing-lab.onrender.com
 
 A responsive, single-page website for an educational machine-learning demo. It asks one question at a time, sends the answers to a FastAPI backend, validates the request with Pydantic, and calls the existing fitted scikit-learn pipeline.
 
